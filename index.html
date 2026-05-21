@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一年生の漢字</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:      #18140f;
+  --ink2:     #3a3028;
+  --ink3:     #7a6f62;
+  --ink4:     #b0a49a;
+  --paper:    #faf7f2;
+  --paper2:   #f1ebe0;
+  --paper3:   #e4dcd0;
+  --red:      #b83232;
+  --red-bg:   #fdf0f0;
+  --green:    #1f6b3a;
+  --green-bg: #f0f8f2;
+  --gold:     #c09b40;
+  --gold-bg:  #fef9ed;
+  --blue:     #1e4d80;
+  --blue-bg:  #edf3fb;
+  --radius:   10px;
+  --shadow:   0 2px 12px rgba(0,0,0,0.07);
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* ── Topbar ── */
+.topbar {
+  grid-column: 1 / -1;
+  background: var(--ink);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0 1.5rem;
+  height: 58px;
+  border-bottom: 2.5px solid var(--gold);
+}
+.topbar-title { font-family: 'Noto Serif JP', serif; font-size: 1.25rem; font-weight: 700; letter-spacing:.06em; }
+.topbar-sub   { font-size: 0.78rem; color: var(--ink4); margin-top: 1px; }
+.topbar-badge {
+  margin-left: auto;
+  background: var(--gold); color: var(--ink);
+  font-family: 'DM Mono', monospace; font-size: 0.75rem; font-weight: 500;
+  padding: 3px 10px; border-radius: 20px;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  background: var(--ink2);
+  display: flex; flex-direction: column;
+  padding: 1.25rem 0; gap: 2px;
+}
+.sidebar-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing:.14em;
+  color: var(--ink3); padding: 1rem 1.1rem 0.4rem;
+}
+.nav-btn {
+  display: flex; align-items: center; gap: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  color: var(--paper2); font-size: 0.88rem;
+  cursor: pointer; border-left: 3px solid transparent;
+  transition: background 0.12s; user-select: none;
+}
+.nav-btn:hover { background: rgba(255,255,255,0.06); }
+.nav-btn.active { border-left-color: var(--gold); background: rgba(255,255,255,0.1); color: #fff; }
+.nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+.nav-count { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 0.72rem; color: var(--ink3); }
+
+.sidebar-stats { margin-top: auto; padding: 1rem 1.1rem 0; border-top: 1px solid rgba(255,255,255,0.08); }
+.stat-row { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink3); padding: 3px 0; }
+.stat-val { color: var(--paper2); font-family: 'DM Mono', monospace; }
+
+/* ── Main ── */
+.main { display: flex; flex-direction: column; overflow: hidden; }
+
+.tabs {
+  display: flex; background: var(--paper2);
+  border-bottom: 1px solid var(--paper3); padding: 0 1.5rem;
+}
+.tab {
+  padding: 0.8rem 1.4rem; font-size: 0.88rem; color: var(--ink3);
+  cursor: pointer; border-bottom: 2px solid transparent;
+  transition: all 0.15s; user-select: none;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--ink); border-bottom-color: var(--gold); font-weight: 500; }
+
+.content { flex: 1; overflow-y: auto; padding: 1.5rem; }
+.content::-webkit-scrollbar { width: 5px; }
+.content::-webkit-scrollbar-thumb { background: var(--paper3); border-radius: 3px; }
+
+/* ═══════════════════════════════
+   BROWSE GRID
+═══════════════════════════════ */
+.browse-toolbar {
+  display: flex; gap: 0.75rem; margin-bottom: 1.25rem; align-items: center;
+}
+.search-wrap {
+  display: flex; align-items: center; gap: 0.5rem;
+  background: white; border: 1px solid var(--paper3); border-radius: 7px;
+  padding: 0 0.75rem; flex: 1;
+}
+.search-wrap input {
+  border: none; outline: none; padding: 0.55rem 0;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.9rem;
+  background: transparent; width: 100%; color: var(--ink);
+}
+.sel {
+  background: white; border: 1px solid var(--paper3); border-radius: 7px;
+  padding: 0.55rem 0.75rem; font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.85rem; color: var(--ink); cursor: pointer; outline: none;
+}
+.result-count { font-size: 0.78rem; color: var(--ink3); font-family: 'DM Mono', monospace; white-space: nowrap; }
+
+.legend { display: flex; gap: 1rem; font-size: 0.75rem; color: var(--ink3); margin-bottom: 0.75rem; }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+
+.kanji-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+  gap: 0.65rem;
+}
+.kcard {
+  background: white; border: 1px solid var(--paper3); border-radius: var(--radius);
+  padding: 0.8rem 0.5rem; cursor: pointer;
+  transition: transform 0.13s, box-shadow 0.13s, border-color 0.13s;
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  position: relative;
+}
+.kcard:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--gold); }
+.kcard .k-char { font-family: 'Noto Serif JP', serif; font-size: 2.1rem; line-height: 1; color: var(--ink); }
+.kcard .k-on  { font-size: 0.62rem; color: var(--red);  font-family: 'DM Mono', monospace; text-align: center; line-height: 1.3; }
+.kcard .k-kun { font-size: 0.62rem; color: var(--blue); font-family: 'DM Mono', monospace; text-align: center; line-height: 1.3; }
+.kcard .k-mean { font-size: 0.68rem; color: var(--ink3); text-align: center; line-height: 1.3; }
+.kcard .k-strokes { position: absolute; top: 5px; right: 6px; font-size: 0.6rem; color: var(--ink4); font-family: 'DM Mono', monospace; }
+
+/* ═══════════════════════════════
+   DETAIL PANEL (stroke order)
+═══════════════════════════════ */
+.detail-panel {
+  display: none;
+  max-width: 680px;
+  margin: 0 auto;
+}
+.detail-panel.visible { display: block; }
+
+.detail-back-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: none; border: none; cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.88rem;
+  color: var(--ink3); padding: 0; margin-bottom: 1.25rem;
+  transition: color 0.13s;
+}
+.detail-back-btn:hover { color: var(--ink); }
+
+.detail-card {
+  background: white; border: 1px solid var(--paper3); border-radius: 16px;
+  padding: 2rem 2rem 1.75rem; display: flex; flex-direction: column; gap: 1.75rem;
+}
+
+/* top row: kanji + readings side by side */
+.detail-top {
+  display: flex; gap: 2rem; align-items: flex-start;
+  flex-wrap: wrap;
+}
+.detail-kanji-col { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.detail-big-char {
+  font-family: 'Noto Serif JP', serif; font-size: 5rem; line-height: 1; color: var(--ink);
+}
+.detail-strokes-label { font-size: 0.75rem; color: var(--ink4); font-family: 'DM Mono', monospace; }
+.detail-grade-pill {
+  background: var(--gold-bg); color: var(--gold);
+  font-size: 0.67rem; font-weight: 500; padding: 2px 8px;
+  border-radius: 20px; border: 1px solid #e8d5a0;
+}
+
+.detail-readings-col { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 1rem; padding-top: 0.25rem; }
+.detail-meaning { font-size: 1.5rem; font-weight: 500; color: var(--ink); }
+.detail-reading-block { display: flex; flex-direction: column; gap: 0.25rem; }
+.detail-reading-label {
+  font-size: 0.65rem; text-transform: uppercase; letter-spacing: .1em; color: var(--ink4);
+}
+.detail-reading-val { font-size: 1.05rem; font-family: 'Noto Serif JP', serif; line-height: 1.5; }
+.detail-reading-val.on  { color: var(--red); }
+.detail-reading-val.kun { color: var(--blue); }
+
+/* stroke order section */
+.detail-stroke-section { display: flex; flex-direction: column; gap: 1rem; }
+.detail-stroke-header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;
+}
+.detail-stroke-title { font-size: 0.8rem; font-weight: 500; color: var(--ink3); text-transform: uppercase; letter-spacing: .1em; }
+.detail-stroke-controls { display: flex; gap: 0.5rem; align-items: center; }
+
+.stroke-btn {
+  padding: 0.45rem 1rem; border-radius: 7px;
+  border: 1px solid var(--paper3); background: white;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.82rem;
+  cursor: pointer; color: var(--ink); transition: all 0.13s;
+  display: flex; align-items: center; gap: 0.35rem;
+}
+.stroke-btn:hover { border-color: var(--ink3); background: var(--paper2); }
+.stroke-btn.primary { background: var(--ink); color: white; border-color: var(--ink); }
+.stroke-btn.primary:hover { background: var(--ink2); }
+
+.speed-toggle { display: flex; border: 1px solid var(--paper3); border-radius: 7px; overflow: hidden; }
+.speed-opt {
+  padding: 0.4rem 0.65rem; font-size: 0.75rem; cursor: pointer;
+  background: white; color: var(--ink3); border: none;
+  font-family: 'DM Mono', monospace; transition: all 0.13s;
+}
+.speed-opt:not(:last-child) { border-right: 1px solid var(--paper3); }
+.speed-opt.active { background: var(--ink); color: white; }
+
+/* the writer canvas area */
+.writer-area {
+  display: flex; justify-content: center; align-items: center;
+  background: var(--paper); border: 1px solid var(--paper3); border-radius: 10px;
+  padding: 1.5rem; position: relative; min-height: 240px;
+}
+#hw-target { }
+.writer-loading {
+  position: absolute; font-size: 0.8rem; color: var(--ink4);
+  display: flex; align-items: center; gap: 0.5rem;
+}
+
+/* stroke counter dots */
+.stroke-dots { display: flex; flex-wrap: wrap; gap: 6px; padding: 0.25rem 0; }
+.stroke-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--paper3); transition: background 0.3s;
+}
+.stroke-dot.done { background: var(--ink); }
+
+/* detail nav */
+.detail-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 0.25rem; border-top: 1px solid var(--paper3);
+}
+.detail-nav-info { font-size: 0.78rem; color: var(--ink3); font-family: 'DM Mono', monospace; }
+
+/* ═══════════════════════════════
+   FLASHCARD
+═══════════════════════════════ */
+.fc-wrap { max-width: 500px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+.fc-progress-row { display: flex; align-items: center; gap: 0.75rem; }
+.fc-prog-bar { flex: 1; height: 5px; background: var(--paper3); border-radius: 3px; overflow: hidden; }
+.fc-prog-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 0.3s; }
+.fc-prog-label { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--ink3); min-width: 55px; text-align: right; }
+
+.flashcard {
+  background: white; border: 1px solid var(--paper3); border-radius: 16px;
+  min-height: 340px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 1rem; padding: 2.5rem 2rem;
+  cursor: pointer; position: relative; transition: box-shadow 0.2s; user-select: none;
+}
+.flashcard:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.09); }
+.fc-grade-pill {
+  position: absolute; top: 1rem; left: 1rem;
+  background: var(--gold-bg); color: var(--gold); font-size: 0.67rem; font-weight: 500;
+  padding: 2px 8px; border-radius: 20px; border: 1px solid #e8d5a0;
+}
+.fc-hint { position: absolute; bottom: 0.9rem; font-size: 0.72rem; color: var(--ink4); display: flex; align-items: center; gap: 0.3rem; }
+.fc-kanji { font-family: 'Noto Serif JP', serif; font-size: 7rem; line-height: 1; color: var(--ink); }
+.fc-back { display: none; flex-direction: column; align-items: center; gap: 1rem; width: 100%; }
+.fc-back.visible { display: flex; }
+.fc-meaning { font-size: 1.7rem; font-weight: 500; color: var(--ink); }
+.fc-readings { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+.fc-read-group { text-align: center; }
+.fc-read-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing:.1em; color: var(--ink4); margin-bottom: 4px; }
+.fc-read-on  { font-size: 1rem; color: var(--red);  font-family: 'Noto Serif JP', serif; line-height: 1.4; }
+.fc-read-kun { font-size: 1rem; color: var(--blue); font-family: 'Noto Serif JP', serif; line-height: 1.4; }
+.fc-divider { width: 60%; border: none; border-top: 1px solid var(--paper3); }
+.fc-controls { display: flex; gap: 0.75rem; justify-content: center; }
+.fc-btn {
+  padding: 0.65rem 1.5rem; border-radius: 8px; border: 1px solid var(--paper3); background: white;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 0.88rem; cursor: pointer;
+  transition: all 0.13s; color: var(--ink); display: flex; align-items: center; gap: 0.4rem;
+}
+.fc-btn:hover { border-color: var(--ink3); background: var(--paper2); }
+.fc-btn.primary { background: var(--ink); color: white; border-color: var(--ink); }
+.fc-btn.primary:hover { background: var(--ink2); }
+.fc-btn.correct { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+.fc-btn.again   { background: var(--red-bg);   border-color: var(--red);   color: var(--red); }
+
+/* ═══════════════════════════════
+   QUIZ
+═══════════════════════════════ */
+.quiz-wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
+.quiz-score-row { display: flex; gap: 1rem; align-items: center; }
+.quiz-score-box { background: white; border: 1px solid var(--paper3); border-radius: 8px; padding: 0.5rem 1rem; text-align: center; flex: 1; }
+.quiz-score-box .sq-val { font-size: 1.3rem; font-weight: 500; font-family: 'DM Mono', monospace; }
+.quiz-score-box .sq-label { font-size: 0.7rem; color: var(--ink3); }
+.quiz-score-box.correct .sq-val { color: var(--green); }
+.quiz-score-box.wrong   .sq-val { color: var(--red); }
+.quiz-q { background: white; border: 1px solid var(--paper3); border-radius: 14px; padding: 2.5rem 2rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+.quiz-type-lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing:.12em; color: var(--ink4); }
+.quiz-kanji { font-family: 'Noto Serif JP', serif; font-size: 5.5rem; line-height: 1; color: var(--ink); }
+.quiz-prompt { font-size: 0.95rem; color: var(--ink3); }
+.quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+.qopt {
+  background: white; border: 1.5px solid var(--paper3); border-radius: 10px;
+  padding: 0.9rem 1rem; cursor: pointer; font-size: 0.95rem;
+  font-family: 'Noto Serif JP', serif; transition: all 0.13s; text-align: center; line-height: 1.4; color: var(--ink);
+}
+.qopt:hover:not(.disabled) { border-color: var(--gold); background: var(--gold-bg); }
+.qopt.correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.qopt.wrong   { border-color: var(--red);   background: var(--red-bg);   color: var(--red); }
+.qopt.show-correct { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+.qopt.disabled { cursor: default; }
+.quiz-feedback { text-align: center; font-size: 0.95rem; min-height: 1.4rem; font-weight: 500; }
+.quiz-feedback.ok  { color: var(--green); }
+.quiz-feedback.bad { color: var(--red); }
+.quiz-next-btn {
+  display: block; width: 100%; padding: 0.8rem; background: var(--ink); color: white;
+  border: none; border-radius: 9px; font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.95rem; cursor: pointer; transition: background 0.13s;
+}
+.quiz-next-btn:hover { background: var(--ink2); }
+.quiz-type-toggle { display: flex; gap: 0.5rem; }
+.qtype-btn {
+  flex: 1; padding: 0.55rem; border: 1.5px solid var(--paper3); border-radius: 7px;
+  background: white; font-family: 'Noto Sans JP', sans-serif; font-size: 0.82rem;
+  cursor: pointer; text-align: center; color: var(--ink3); transition: all 0.13s;
+}
+.qtype-btn.active { border-color: var(--gold); background: var(--gold-bg); color: var(--ink); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <header class="topbar">
+    <div>
+      <div class="topbar-title">一年生の漢字</div>
+      <div class="topbar-sub">Grade 1 · Primary School</div>
+    </div>
+    <div class="topbar-badge">80 kanji</div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="sidebar-label">Mode</div>
+    <div class="nav-btn active" id="nav-browse"     onclick="switchMode('browse')"><div class="nav-dot"></div><span>Browse</span></div>
+    <div class="nav-btn"        id="nav-flashcard"  onclick="switchMode('flashcard')"><div class="nav-dot"></div><span>Flashcards</span></div>
+    <div class="nav-btn"        id="nav-quiz"       onclick="switchMode('quiz')"><div class="nav-dot"></div><span>Quiz</span></div>
+    <div class="sidebar-label">Grade 1</div>
+    <div style="padding:0 1.1rem;font-size:0.78rem;color:var(--ink3);line-height:1.7;">
+      The 80 kanji taught in year 1 of Japanese primary school. Covers numbers, nature, body, family, and daily life.
+    </div>
+    <div class="sidebar-stats">
+      <div class="stat-row"><span>Total kanji</span><span class="stat-val">80</span></div>
+      <div class="stat-row"><span>Avg. strokes</span><span class="stat-val" id="sAvg">—</span></div>
+      <div class="stat-row"><span>Quiz score</span><span class="stat-val" id="sScore">—</span></div>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="tabs">
+      <div class="tab active" id="tab-browse"    onclick="switchMode('browse')">Browse</div>
+      <div class="tab"        id="tab-flashcard" onclick="switchMode('flashcard')">Flashcards</div>
+      <div class="tab"        id="tab-quiz"      onclick="switchMode('quiz')">Quiz</div>
+    </div>
+    <div class="content" id="content"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════
+const K1 = [
+  {k:"一",on:"イチ・イツ",kun:"ひと・ひとつ",m:"one",s:1},
+  {k:"右",on:"ウ・ユウ",kun:"みぎ",m:"right",s:5},
+  {k:"雨",on:"ウ",kun:"あめ・あま",m:"rain",s:8},
+  {k:"円",on:"エン",kun:"まるい",m:"circle / yen",s:4},
+  {k:"王",on:"オウ",kun:"",m:"king",s:4},
+  {k:"音",on:"オン・イン",kun:"おと・ね",m:"sound",s:9},
+  {k:"下",on:"カ・ゲ",kun:"した・しも・さげる・くだる",m:"below / down",s:3},
+  {k:"火",on:"カ",kun:"ひ",m:"fire",s:4},
+  {k:"花",on:"カ",kun:"はな",m:"flower",s:7},
+  {k:"貝",on:"バイ",kun:"かい",m:"shellfish",s:7},
+  {k:"学",on:"ガク",kun:"まなぶ",m:"study / learn",s:8},
+  {k:"気",on:"キ・ケ",kun:"",m:"spirit / air",s:6},
+  {k:"九",on:"キュウ・ク",kun:"ここのつ",m:"nine",s:2},
+  {k:"休",on:"キュウ",kun:"やすむ",m:"rest",s:6},
+  {k:"玉",on:"ギョク",kun:"たま",m:"ball / jewel",s:5},
+  {k:"金",on:"キン・コン",kun:"かね・かな",m:"gold / money",s:8},
+  {k:"空",on:"クウ",kun:"そら・あく・から",m:"sky / empty",s:8},
+  {k:"月",on:"ゲツ・ガツ",kun:"つき",m:"moon / month",s:4},
+  {k:"犬",on:"ケン",kun:"いぬ",m:"dog",s:4},
+  {k:"見",on:"ケン",kun:"みる・みえる",m:"see",s:7},
+  {k:"五",on:"ゴ",kun:"いつつ",m:"five",s:4},
+  {k:"口",on:"コウ・ク",kun:"くち",m:"mouth",s:3},
+  {k:"校",on:"コウ",kun:"",m:"school",s:10},
+  {k:"左",on:"サ",kun:"ひだり",m:"left",s:5},
+  {k:"三",on:"サン",kun:"みっつ",m:"three",s:3},
+  {k:"山",on:"サン",kun:"やま",m:"mountain",s:3},
+  {k:"子",on:"シ・ス",kun:"こ",m:"child",s:3},
+  {k:"四",on:"シ",kun:"よっつ・よん",m:"four",s:5},
+  {k:"糸",on:"シ",kun:"いと",m:"thread",s:6},
+  {k:"字",on:"ジ",kun:"あざ",m:"character / letter",s:6},
+  {k:"耳",on:"ジ",kun:"みみ",m:"ear",s:6},
+  {k:"七",on:"シチ",kun:"ななつ",m:"seven",s:2},
+  {k:"車",on:"シャ",kun:"くるま",m:"car / vehicle",s:7},
+  {k:"手",on:"シュ",kun:"て",m:"hand",s:4},
+  {k:"十",on:"ジュウ",kun:"とお",m:"ten",s:2},
+  {k:"出",on:"シュツ",kun:"でる・だす",m:"exit / come out",s:5},
+  {k:"女",on:"ジョ・ニョ",kun:"おんな・め",m:"woman",s:3},
+  {k:"小",on:"ショウ",kun:"ちいさい",m:"small",s:3},
+  {k:"上",on:"ジョウ",kun:"うえ・うわ・かみ",m:"above / up",s:3},
+  {k:"森",on:"シン",kun:"もり",m:"forest",s:12},
+  {k:"人",on:"ジン・ニン",kun:"ひと",m:"person",s:2},
+  {k:"水",on:"スイ",kun:"みず",m:"water",s:4},
+  {k:"正",on:"セイ・ショウ",kun:"ただしい",m:"correct / right",s:5},
+  {k:"生",on:"セイ・ショウ",kun:"いきる・うむ",m:"life / birth",s:5},
+  {k:"青",on:"セイ・ショウ",kun:"あお",m:"blue / green",s:8},
+  {k:"夕",on:"セキ",kun:"ゆう",m:"evening",s:3},
+  {k:"石",on:"セキ・シャク",kun:"いし",m:"stone",s:5},
+  {k:"赤",on:"セキ・シャク",kun:"あか",m:"red",s:7},
+  {k:"千",on:"セン",kun:"ち",m:"thousand",s:3},
+  {k:"川",on:"セン",kun:"かわ",m:"river",s:3},
+  {k:"先",on:"セン",kun:"さき",m:"previous / ahead",s:6},
+  {k:"早",on:"ソウ・サッ",kun:"はやい",m:"early / fast",s:6},
+  {k:"草",on:"ソウ",kun:"くさ",m:"grass",s:9},
+  {k:"足",on:"ソク",kun:"あし・たりる",m:"foot / enough",s:7},
+  {k:"村",on:"ソン",kun:"むら",m:"village",s:7},
+  {k:"大",on:"ダイ・タイ",kun:"おお",m:"big / large",s:3},
+  {k:"男",on:"ダン・ナン",kun:"おとこ",m:"man / male",s:7},
+  {k:"竹",on:"チク",kun:"たけ",m:"bamboo",s:6},
+  {k:"中",on:"チュウ",kun:"なか",m:"middle / inside",s:4},
+  {k:"虫",on:"チュウ",kun:"むし",m:"insect",s:6},
+  {k:"町",on:"チョウ",kun:"まち",m:"town",s:7},
+  {k:"天",on:"テン",kun:"あめ・あま",m:"heaven / sky",s:4},
+  {k:"田",on:"デン",kun:"た",m:"rice field",s:5},
+  {k:"土",on:"ド・ト",kun:"つち",m:"earth / soil",s:3},
+  {k:"二",on:"ニ",kun:"ふたつ",m:"two",s:2},
+  {k:"日",on:"ニチ・ジツ",kun:"ひ・か",m:"sun / day",s:4},
+  {k:"入",on:"ニュウ",kun:"いる・はいる",m:"enter",s:2},
+  {k:"年",on:"ネン",kun:"とし",m:"year",s:6},
+  {k:"白",on:"ハク・ビャク",kun:"しろ・しら",m:"white",s:5},
+  {k:"八",on:"ハチ",kun:"やっつ",m:"eight",s:2},
+  {k:"百",on:"ヒャク",kun:"",m:"hundred",s:6},
+  {k:"文",on:"ブン・モン",kun:"ふみ",m:"writing / sentence",s:4},
+  {k:"木",on:"モク・ボク",kun:"き",m:"tree / wood",s:4},
+  {k:"本",on:"ホン",kun:"もと",m:"book / origin",s:5},
+  {k:"名",on:"メイ・ミョウ",kun:"な",m:"name",s:6},
+  {k:"目",on:"モク",kun:"め",m:"eye",s:5},
+  {k:"立",on:"リツ・リュウ",kun:"たつ",m:"stand",s:5},
+  {k:"力",on:"リョク・リキ",kun:"ちから",m:"power / strength",s:2},
+  {k:"林",on:"リン",kun:"はやし",m:"woods / grove",s:8},
+  {k:"六",on:"ロク",kun:"むっつ",m:"six",s:4},
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let mode         = 'browse';
+let detailIdx    = null;   // index into filtered or K1 when in detail view
+let detailList   = null;   // the list being browsed when detail was opened
+let browseQuery  = '';
+let browseSort   = 'default';
+let hwWriter     = null;   // hanzi-writer instance
+let animSpeed    = 1;
+
+let fcList = [], fcIdx = 0, fcFlipped = false;
+let quizList = [], quizIdx = 0, quizAnswered = false, quizCorrect = 0, quizWrong = 0, quizType = 'meaning';
+
+document.getElementById('sAvg').textContent = (K1.reduce((a,k)=>a+k.s,0)/K1.length).toFixed(1);
+
+// ═══════════════════════════════════════════════════════
+// MODE & NAV
+// ═══════════════════════════════════════════════════════
+function switchMode(m) {
+  mode = m;
+  detailIdx = null;
+  ['browse','flashcard','quiz'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t===m);
+    document.getElementById('nav-'+t).classList.toggle('active', t===m);
+  });
+  if (m==='flashcard') initFlashcard();
+  if (m==='quiz') initQuiz();
+  render();
+}
+
+function render() {
+  const c = document.getElementById('content');
+  if      (mode==='browse')    renderBrowse(c);
+  else if (mode==='flashcard') renderFlashcard(c);
+  else                         renderQuiz(c);
+}
+
+// ═══════════════════════════════════════════════════════
+// BROWSE + DETAIL
+// ═══════════════════════════════════════════════════════
+function filteredList() {
+  let list = [...K1];
+  if (browseQuery) {
+    const q = browseQuery.toLowerCase();
+    list = list.filter(k =>
+      k.k.includes(q) || k.m.toLowerCase().includes(q) ||
+      k.on.includes(q) || k.kun.includes(q)
+    );
+  }
+  if (browseSort==='strokes') list.sort((a,b)=>a.s-b.s);
+  else if (browseSort==='alpha') list.sort((a,b)=>a.k.localeCompare(b.k,'ja'));
+  return list;
+}
+
+function renderBrowse(c) {
+  if (detailIdx !== null) { renderDetail(c); return; }
+
+  const list = filteredList();
+  c.innerHTML = `
+    <div class="legend">
+      <span><span class="legend-dot" style="background:var(--red)"></span>音読み on-yomi</span>
+      <span><span class="legend-dot" style="background:var(--blue)"></span>訓読み kun-yomi</span>
+    </div>
+    <div class="browse-toolbar">
+      <div class="search-wrap">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--ink4)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search kanji, meaning, reading…" value="${browseQuery}"
+          oninput="browseQuery=this.value; renderBrowse(document.getElementById('content'))">
+      </div>
+      <select class="sel" onchange="browseSort=this.value; renderBrowse(document.getElementById('content'))">
+        <option value="default" ${browseSort==='default'?'selected':''}>Default order</option>
+        <option value="strokes" ${browseSort==='strokes'?'selected':''}>By strokes</option>
+        <option value="alpha"   ${browseSort==='alpha'  ?'selected':''}>Alphabetical</option>
+      </select>
+      <span class="result-count">${list.length} / 80</span>
+    </div>
+    <div class="kanji-grid">
+      ${list.length ? list.map((k,i) => `
+        <div class="kcard" onclick="openDetail(${i})">
+          <span class="k-strokes">${k.s}画</span>
+          <div class="k-char">${k.k}</div>
+          <div class="k-on">${k.on}</div>
+          <div class="k-kun">${k.kun||'—'}</div>
+          <div class="k-mean">${k.m}</div>
+        </div>
+      `).join('') : `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink3)">No results.</div>`}
+    </div>`;
+}
+
+function openDetail(idx) {
+  detailList = filteredList();
+  detailIdx  = idx;
+  render();
+}
+
+function renderDetail(c) {
+  const k = detailList[detailIdx];
+  const total = detailList.length;
+
+  c.innerHTML = `
+    <div class="detail-panel visible">
+      <button class="detail-back-btn" onclick="detailIdx=null;render()">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to all kanji
+      </button>
+
+      <div class="detail-card">
+
+        <!-- top: char + readings -->
+        <div class="detail-top">
+          <div class="detail-kanji-col">
+            <div class="detail-big-char">${k.k}</div>
+            <div class="detail-grade-pill">Grade 1</div>
+            <div class="detail-strokes-label">${k.s} strokes</div>
+          </div>
+          <div class="detail-readings-col">
+            <div class="detail-meaning">${k.m}</div>
+            ${k.on ? `
+            <div class="detail-reading-block">
+              <div class="detail-reading-label">音読み On-yomi</div>
+              <div class="detail-reading-val on">${k.on.replace(/・/g,' · ')}</div>
+            </div>` : ''}
+            ${k.kun ? `
+            <div class="detail-reading-block">
+              <div class="detail-reading-label">訓読み Kun-yomi</div>
+              <div class="detail-reading-val kun">${k.kun.replace(/・/g,' · ')}</div>
+            </div>` : ''}
+            ${!k.on||!k.kun ? `<div style="font-size:0.78rem;color:var(--ink4)">This kanji has only one reading type.</div>` : ''}
+          </div>
+        </div>
+
+        <!-- stroke order -->
+        <div class="detail-stroke-section">
+          <div class="detail-stroke-header">
+            <div class="detail-stroke-title">Stroke order</div>
+            <div class="detail-stroke-controls">
+              <div class="speed-toggle">
+                <button class="speed-opt ${animSpeed===0.5?'active':''}" onclick="setSpeed(0.5)">½×</button>
+                <button class="speed-opt ${animSpeed===1  ?'active':''}" onclick="setSpeed(1)">1×</button>
+                <button class="speed-opt ${animSpeed===2  ?'active':''}" onclick="setSpeed(2)">2×</button>
+              </div>
+              <button class="stroke-btn primary" onclick="playAnim()">
+                <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+                Play
+              </button>
+              <button class="stroke-btn" onclick="loopAnim()">
+                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                Loop
+              </button>
+            </div>
+          </div>
+
+          <div class="writer-area">
+            <div class="writer-loading" id="hw-loading">
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+              Loading stroke data…
+            </div>
+            <div id="hw-target"></div>
+          </div>
+
+          <div class="stroke-dots" id="stroke-dots">
+            ${Array.from({length:k.s},(_,i)=>`<div class="stroke-dot" id="sd-${i}"></div>`).join('')}
+          </div>
+          <div style="font-size:0.72rem;color:var(--ink4)">Stroke order data © <a href="https://kanjivg.tagaini.net/" target="_blank" style="color:inherit">KanjiVG</a> via animCJK · CC BY-SA 4.0</div>
+        </div>
+
+        <!-- prev / next nav -->
+        <div class="detail-nav">
+          <button class="stroke-btn" ${detailIdx===0?'disabled style="opacity:0.4"':''} onclick="navDetail(-1)">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            Previous
+          </button>
+          <div class="detail-nav-info">${detailIdx+1} / ${total}</div>
+          <button class="stroke-btn" ${detailIdx===total-1?'disabled style="opacity:0.4"':''} onclick="navDetail(1)">
+            Next
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>`;
+
+  // Init hanzi-writer after DOM is ready
+  initHanziWriter(k.k, k.s);
+}
+
+function navDetail(dir) {
+  detailIdx = Math.max(0, Math.min(detailList.length-1, detailIdx+dir));
+  if (hwWriter) { try { hwWriter.cancelAnimation(); } catch(e){} hwWriter = null; }
+  render();
+}
+
+// ── Hanzi Writer ──
+function initHanziWriter(char, strokeCount) {
+  if (hwWriter) { try { hwWriter.cancelAnimation(); } catch(e){} hwWriter = null; }
+
+  const target = document.getElementById('hw-target');
+  const loading = document.getElementById('hw-loading');
+  if (!target) return;
+
+  hwWriter = HanziWriter.create('hw-target', char, {
+    width: 200,
+    height: 200,
+    padding: 10,
+    showOutline: true,
+    strokeColor: '#18140f',
+    outlineColor: '#e4dcd0',
+    strokeAnimationSpeed: animSpeed,
+    delayBetweenStrokes: 200,
+    // use Japanese stroke data
+    charDataLoader: function(char, onLoad, onError) {
+      const codePoint = char.codePointAt(0).toString(16).padStart(5, '0');
+      fetch(`https://cdn.jsdelivr.net/npm/kanji-writer-data-jp@1.0.3/${codePoint}.json`)
+        .then(r => {
+          if (!r.ok) throw new Error('not found');
+          return r.json();
+        })
+        .then(data => { onLoad(data); })
+        .catch(() => {
+          // fallback to standard hanzi-writer data
+          fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${char}.json`)
+            .then(r => r.json())
+            .then(data => onLoad(data))
+            .catch(onError);
+        });
+    },
+    onLoadCharDataSuccess: function() {
+      if (loading) loading.style.display = 'none';
+      // auto-play once on load
+      setTimeout(() => playAnim(), 300);
+    },
+    onLoadCharDataError: function() {
+      if (loading) loading.innerHTML = `
+        <span style="color:var(--red)">Stroke data unavailable for this character.</span>`;
+    }
+  });
+}
+
+function playAnim() {
+  if (!hwWriter) return;
+  resetDots();
+  hwWriter.animateCharacter({
+    onComplete: function() { markAllDots(); }
+  });
+  // approximate dot progression
+  animateDots();
+}
+
+function loopAnim() {
+  if (!hwWriter) return;
+  resetDots();
+  hwWriter.loopCharacterAnimation();
+}
+
+function setSpeed(s) {
+  animSpeed = s;
+  // re-render detail to update UI, then writer will pick up new speed
+  if (detailIdx !== null) {
+    const c = document.getElementById('content');
+    renderDetail(c);
+  }
+}
+
+function resetDots() {
+  document.querySelectorAll('.stroke-dot').forEach(d => d.classList.remove('done'));
+}
+function markAllDots() {
+  document.querySelectorAll('.stroke-dot').forEach(d => d.classList.add('done'));
+}
+function animateDots() {
+  const dots = document.querySelectorAll('.stroke-dot');
+  if (!dots.length) return;
+  const total = dots.length;
+  // rough timing: ~600ms per stroke at speed 1
+  const perStroke = 600 / animSpeed;
+  dots.forEach((d,i) => {
+    setTimeout(() => d.classList.add('done'), perStroke * (i+1));
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// FLASHCARD
+// ═══════════════════════════════════════════════════════
+function initFlashcard() {
+  fcList = shuffle([...K1]); fcIdx = 0; fcFlipped = false;
+}
+
+function renderFlashcard(c) {
+  if (!fcList.length) initFlashcard();
+  const k = fcList[fcIdx];
+  const pct = Math.round((fcIdx/fcList.length)*100);
+  c.innerHTML = `
+    <div class="fc-wrap">
+      <div class="fc-progress-row">
+        <div class="fc-prog-bar"><div class="fc-prog-fill" style="width:${pct}%"></div></div>
+        <div class="fc-prog-label">${fcIdx+1} / ${fcList.length}</div>
+      </div>
+      <div class="flashcard" onclick="flipCard()">
+        <div class="fc-grade-pill">Grade 1 · ${k.s} strokes</div>
+        <div class="fc-kanji">${k.k}</div>
+        ${!fcFlipped ? `<div class="fc-hint">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
+          tap to reveal</div>` : ''}
+        <div class="fc-back ${fcFlipped?'visible':''}">
+          <div class="fc-meaning">${k.m}</div>
+          <hr class="fc-divider">
+          <div class="fc-readings">
+            ${k.on?`<div class="fc-read-group"><div class="fc-read-label">音読み On-yomi</div><div class="fc-read-on">${k.on.replace(/・/g,'<br>')}</div></div>`:''}
+            ${k.kun?`<div class="fc-read-group"><div class="fc-read-label">訓読み Kun-yomi</div><div class="fc-read-kun">${k.kun.replace(/・/g,'<br>')}</div></div>`:''}
+          </div>
+        </div>
+      </div>
+      ${fcFlipped ? `
+        <div class="fc-controls">
+          <button class="fc-btn again"   onclick="fcNext(false)">✕ Again</button>
+          <button class="fc-btn"         onclick="fcNext(null)">→ Skip</button>
+          <button class="fc-btn correct" onclick="fcNext(true)">✓ Got it</button>
+        </div>` : `
+        <div class="fc-controls">
+          <button class="fc-btn" onclick="flipCard()">Reveal answer</button>
+        </div>`}
+      <div style="text-align:center;font-size:0.75rem;color:var(--ink4)">音読み in red · 訓読み in blue</div>
+    </div>`;
+}
+
+function flipCard() { fcFlipped = true; renderFlashcard(document.getElementById('content')); }
+
+function fcNext(result) {
+  if (result === false) {
+    const item = fcList.splice(fcIdx, 1)[0];
+    fcList.splice(Math.min(fcList.length, fcIdx+4+Math.floor(Math.random()*3)), 0, item);
+  } else { fcIdx++; }
+  if (fcIdx >= fcList.length) {
+    document.getElementById('content').innerHTML = `
+      <div class="fc-wrap"><div class="flashcard" style="gap:1.5rem">
+        <div style="font-size:3rem">🎉</div>
+        <div style="font-size:1.4rem;font-weight:500">Deck complete!</div>
+        <div style="color:var(--ink3)">You went through all 80 Grade 1 kanji.</div>
+        <button class="fc-btn primary" onclick="initFlashcard();renderFlashcard(document.getElementById('content'))">Start again</button>
+      </div></div>`;
+    return;
+  }
+  fcFlipped = false;
+  renderFlashcard(document.getElementById('content'));
+}
+
+// ═══════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════
+function initQuiz() {
+  quizList=[...shuffle([...K1])]; quizIdx=0; quizAnswered=false; quizCorrect=0; quizWrong=0;
+  updateSidebarScore();
+}
+
+function renderQuiz(c) {
+  if (!quizList.length) initQuiz();
+  const k = quizList[quizIdx];
+  const opts = buildOptions(k, quizType);
+  c.innerHTML = `
+    <div class="quiz-wrap">
+      <div class="quiz-score-row">
+        <div class="quiz-score-box correct"><div class="sq-val">${quizCorrect}</div><div class="sq-label">correct</div></div>
+        <div class="quiz-score-box wrong">  <div class="sq-val">${quizWrong}</div>  <div class="sq-label">wrong</div></div>
+        <div class="quiz-score-box">        <div class="sq-val">${quizIdx+1}/${quizList.length}</div><div class="sq-label">progress</div></div>
+      </div>
+      <div class="quiz-type-toggle">
+        <div class="qtype-btn ${quizType==='meaning'?'active':''}" onclick="quizType='meaning';renderQuiz(document.getElementById('content'))">Meaning</div>
+        <div class="qtype-btn ${quizType==='reading'?'active':''}" onclick="quizType='reading';renderQuiz(document.getElementById('content'))">Reading</div>
+      </div>
+      <div class="quiz-q">
+        <div class="quiz-type-lbl">${quizType==='meaning'?'What does this kanji mean?':'What is the on-yomi reading?'}</div>
+        <div class="quiz-kanji">${k.k}</div>
+        <div class="quiz-prompt">${quizType==='meaning'?'Choose the correct meaning':'Choose the correct 音読み'}</div>
+      </div>
+      <div class="quiz-options" id="quiz-options">
+        ${opts.map((o,i)=>`
+          <div class="qopt" id="qopt-${i}"
+            onclick="answerQuiz(${i},'${esc(o)}','${esc(quizType==='meaning'?k.m:k.on)}')">
+            ${o}
+          </div>`).join('')}
+      </div>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>`;
+}
+
+function esc(s) { return s.replace(/'/g,"&#39;").replace(/"/g,'&quot;'); }
+
+function buildOptions(correct, type) {
+  const cv = type==='meaning' ? correct.m : correct.on;
+  const wrong = shuffle(K1.filter(k=>k!==correct)).slice(0,3).map(k=>type==='meaning'?k.m:k.on);
+  return shuffle([cv, ...wrong]);
+}
+
+function answerQuiz(idx, chosen, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const ok = chosen === correct;
+  if (ok) quizCorrect++; else quizWrong++;
+  updateSidebarScore();
+  document.querySelectorAll('.qopt').forEach((el,i) => {
+    el.classList.add('disabled');
+    if (el.textContent.trim()===correct) el.classList.add('show-correct');
+  });
+  document.getElementById('qopt-'+idx).classList.add(ok?'correct':'wrong');
+  const fb = document.getElementById('quiz-feedback');
+  if (fb) { fb.textContent = ok?'✓ Correct!':`✕ Answer: ${correct}`; fb.className='quiz-feedback '+(ok?'ok':'bad'); }
+  const wrap = document.querySelector('.quiz-wrap');
+  const btn = document.createElement('button');
+  btn.className = 'quiz-next-btn';
+  btn.textContent = (quizIdx+1>=quizList.length)?'See results →':'Next →';
+  btn.onclick = quizNext;
+  wrap.appendChild(btn);
+}
+
+function quizNext() {
+  quizIdx++; quizAnswered = false;
+  if (quizIdx>=quizList.length) { showResults(); return; }
+  renderQuiz(document.getElementById('content'));
+}
+
+function showResults() {
+  const pct = Math.round((quizCorrect/(quizCorrect+quizWrong))*100);
+  const msg = pct>=90?'素晴らしい！':pct>=70?'よくできました！':'もう一度！';
+  document.getElementById('content').innerHTML = `
+    <div class="quiz-wrap"><div class="flashcard" style="gap:1.25rem;min-height:280px">
+      <div style="font-size:2.5rem;font-family:'Noto Serif JP',serif">${pct}%</div>
+      <div style="font-size:1.3rem;font-weight:500">${msg}</div>
+      <div style="color:var(--ink3)">${quizCorrect} correct · ${quizWrong} wrong</div>
+      <div style="display:flex;gap:0.75rem;margin-top:0.5rem">
+        <button class="fc-btn primary" onclick="initQuiz();renderQuiz(document.getElementById('content'))">Try again</button>
+        <button class="fc-btn" onclick="switchMode('flashcard')">Review flashcards</button>
+      </div>
+    </div></div>`;
+}
+
+function updateSidebarScore() {
+  const t = quizCorrect+quizWrong;
+  document.getElementById('sScore').textContent = t?`${quizCorrect}/${t}`:'—';
+}
+
+// ═══════════════════════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════════════════════
+function shuffle(arr) {
+  for (let i=arr.length-1;i>0;i--) {
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
+  }
+  return arr;
+}
+
+render();
+</script>
+</body>
+</html>
