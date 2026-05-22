@@ -27,10 +27,13 @@
   --blue-bg:  #edf3fb;
   --grade1: #b83232;
   --grade2: #c07020;
+  --grade3: #1f7a3a;
   --grade1-bg: #fdf0f0;
   --grade2-bg: #fef4e8;
+  --grade3-bg: #eef8f1;
   --grade1-border: #e8c0b0;
   --grade2-border: #e8d0a0;
+  --grade3-border: #b0dcc0;
   --shadow:   0 2px 12px rgba(0,0,0,0.07);
 }
 
@@ -358,9 +361,9 @@ body {
   <header class="topbar">
     <div>
       <div class="topbar-title">教育漢字</div>
-      <div class="topbar-sub">Grades 1 & 2 · Primary School</div>
+      <div class="topbar-sub">Grades 1–3 · Primary School</div>
     </div>
-    <div class="topbar-badge">240 kanji</div>
+    <div class="topbar-badge">438 kanji</div>
   </header>
 
   <nav class="sidebar">
@@ -369,9 +372,10 @@ body {
     <div class="nav-btn"        id="nav-flashcard"  onclick="switchMode('flashcard')"><div class="nav-dot"></div><span>Flashcards</span></div>
     <div class="nav-btn"        id="nav-quiz"       onclick="switchMode('quiz')"><div class="nav-dot"></div><span>Quiz</span></div>
     <div class="sidebar-label">Grade filter</div>
-    <div class="nav-btn active" id="filter-all" onclick="setGrade('all',this)"><div class="nav-dot" style="background:var(--gold)"></div><span>All grades</span><span class="nav-count">240</span></div>
+    <div class="nav-btn active" id="filter-all" onclick="setGrade('all',this)"><div class="nav-dot" style="background:var(--gold)"></div><span>All grades</span><span class="nav-count">438</span></div>
     <div class="nav-btn" id="filter-1" onclick="setGrade(1,this)"><div class="nav-dot" style="background:var(--grade1)"></div><span>Grade 1</span><span class="nav-count">80</span></div>
     <div class="nav-btn" id="filter-2" onclick="setGrade(2,this)"><div class="nav-dot" style="background:var(--grade2)"></div><span>Grade 2</span><span class="nav-count">160</span></div>
+    <div class="nav-btn" id="filter-3" onclick="setGrade(3,this)"><div class="nav-dot" style="background:var(--grade3)"></div><span>Grade 3</span><span class="nav-count">198</span></div>
     <div class="sidebar-stats">
       <div class="stat-row"><span>Showing</span><span class="stat-val" id="sTotal">240</span></div>
       <div class="stat-row"><span>Avg. strokes</span><span class="stat-val" id="sAvg">—</span></div>
@@ -639,13 +643,214 @@ const K2 = [
   {k:"話",g:2,on:"ワ",kun:"はなす・はなし",m:"talk / story",s:13},
 ];
 
+const K3 = [
+  {k:"悪",g:3,on:"アク・オ",kun:"わるい",m:"bad / evil",s:11},
+  {k:"安",g:3,on:"アン",kun:"やすい",m:"cheap / peaceful",s:6},
+  {k:"暗",g:3,on:"アン",kun:"くらい",m:"dark",s:13},
+  {k:"医",g:3,on:"イ",kun:"",m:"doctor / medicine",s:7},
+  {k:"委",g:3,on:"イ",kun:"",m:"committee / entrust",s:8},
+  {k:"意",g:3,on:"イ",kun:"",m:"intention / meaning",s:13},
+  {k:"育",g:3,on:"イク",kun:"そだてる",m:"raise / nurture",s:8},
+  {k:"員",g:3,on:"イン",kun:"",m:"member",s:10},
+  {k:"院",g:3,on:"イン",kun:"",m:"institution / hall",s:10},
+  {k:"飲",g:3,on:"イン",kun:"のむ",m:"drink",s:12},
+  {k:"運",g:3,on:"ウン",kun:"はこぶ",m:"carry / luck",s:12},
+  {k:"泳",g:3,on:"エイ",kun:"およぐ",m:"swim",s:8},
+  {k:"駅",g:3,on:"エキ",kun:"",m:"station",s:14},
+  {k:"央",g:3,on:"オウ",kun:"",m:"centre",s:5},
+  {k:"横",g:3,on:"オウ",kun:"よこ",m:"horizontal / side",s:15},
+  {k:"屋",g:3,on:"オク",kun:"や",m:"roof / shop",s:9},
+  {k:"温",g:3,on:"オン",kun:"あたたかい",m:"warm",s:12},
+  {k:"化",g:3,on:"カ・ケ",kun:"ばける",m:"change / transform",s:4},
+  {k:"荷",g:3,on:"カ",kun:"に",m:"load / baggage",s:10},
+  {k:"界",g:3,on:"カイ",kun:"",m:"world / boundary",s:9},
+  {k:"開",g:3,on:"カイ",kun:"ひらく",m:"open",s:12},
+  {k:"階",g:3,on:"カイ",kun:"",m:"floor / level",s:12},
+  {k:"寒",g:3,on:"カン",kun:"さむい",m:"cold",s:12},
+  {k:"感",g:3,on:"カン",kun:"",m:"feeling / sense",s:13},
+  {k:"漢",g:3,on:"カン",kun:"",m:"Chinese character",s:13},
+  {k:"館",g:3,on:"カン",kun:"やかた",m:"building / hall",s:16},
+  {k:"岸",g:3,on:"ガン",kun:"きし",m:"shore / bank",s:8},
+  {k:"起",g:3,on:"キ",kun:"おきる・おこす",m:"rise / wake up",s:10},
+  {k:"期",g:3,on:"キ・ゴ",kun:"",m:"period / term",s:12},
+  {k:"客",g:3,on:"キャク・カク",kun:"",m:"guest / customer",s:9},
+  {k:"究",g:3,on:"キュウ",kun:"きわめる",m:"research",s:7},
+  {k:"急",g:3,on:"キュウ",kun:"いそぐ",m:"urgent / hurry",s:9},
+  {k:"級",g:3,on:"キュウ",kun:"",m:"class / grade",s:9},
+  {k:"宮",g:3,on:"キュウ・グウ",kun:"みや",m:"palace / shrine",s:10},
+  {k:"球",g:3,on:"キュウ",kun:"たま",m:"ball / sphere",s:11},
+  {k:"去",g:3,on:"キョ・コ",kun:"さる",m:"go away / past",s:5},
+  {k:"橋",g:3,on:"キョウ",kun:"はし",m:"bridge",s:16},
+  {k:"業",g:3,on:"ギョウ・ゴウ",kun:"わざ",m:"business / work",s:13},
+  {k:"曲",g:3,on:"キョク",kun:"まげる",m:"bend / melody",s:6},
+  {k:"局",g:3,on:"キョク",kun:"",m:"bureau / office",s:7},
+  {k:"銀",g:3,on:"ギン",kun:"",m:"silver",s:14},
+  {k:"区",g:3,on:"ク",kun:"",m:"ward / district",s:4},
+  {k:"苦",g:3,on:"ク",kun:"くるしい・にがい",m:"suffering / bitter",s:8},
+  {k:"具",g:3,on:"グ",kun:"",m:"tool / equipment",s:8},
+  {k:"君",g:3,on:"クン",kun:"きみ",m:"you (casual)",s:7},
+  {k:"係",g:3,on:"ケイ",kun:"かかわる・かかり",m:"relationship / clerk",s:9},
+  {k:"軽",g:3,on:"ケイ",kun:"かるい",m:"light / easy",s:12},
+  {k:"血",g:3,on:"ケツ",kun:"ち",m:"blood",s:6},
+  {k:"決",g:3,on:"ケツ",kun:"きめる",m:"decide",s:7},
+  {k:"研",g:3,on:"ケン",kun:"とぐ",m:"sharpen / research",s:9},
+  {k:"県",g:3,on:"ケン",kun:"",m:"prefecture",s:9},
+  {k:"庫",g:3,on:"コ・ク",kun:"",m:"warehouse",s:10},
+  {k:"湖",g:3,on:"コ",kun:"みずうみ",m:"lake",s:12},
+  {k:"向",g:3,on:"コウ",kun:"むく",m:"face toward",s:6},
+  {k:"幸",g:3,on:"コウ",kun:"しあわせ",m:"happiness",s:8},
+  {k:"港",g:3,on:"コウ",kun:"みなと",m:"harbour / port",s:12},
+  {k:"号",g:3,on:"ゴウ",kun:"",m:"number / signal",s:5},
+  {k:"根",g:3,on:"コン",kun:"ね",m:"root",s:10},
+  {k:"祭",g:3,on:"サイ",kun:"まつり",m:"festival",s:11},
+  {k:"皿",g:3,on:"",kun:"さら",m:"plate / dish",s:5},
+  {k:"仕",g:3,on:"シ・ジ",kun:"つかえる",m:"serve",s:5},
+  {k:"死",g:3,on:"シ",kun:"しぬ",m:"die",s:6},
+  {k:"使",g:3,on:"シ",kun:"つかう",m:"use",s:8},
+  {k:"始",g:3,on:"シ",kun:"はじめる",m:"begin",s:8},
+  {k:"指",g:3,on:"シ",kun:"ゆび・さす",m:"finger / point",s:9},
+  {k:"歯",g:3,on:"シ",kun:"は",m:"tooth",s:12},
+  {k:"詩",g:3,on:"シ",kun:"",m:"poem",s:13},
+  {k:"次",g:3,on:"ジ・シ",kun:"つぐ・つぎ",m:"next",s:6},
+  {k:"事",g:3,on:"ジ・ズ",kun:"こと",m:"thing / matter",s:8},
+  {k:"持",g:3,on:"ジ",kun:"もつ",m:"hold",s:9},
+  {k:"式",g:3,on:"シキ",kun:"",m:"ceremony / formula",s:6},
+  {k:"実",g:3,on:"ジツ",kun:"み・じつ",m:"reality / fruit",s:8},
+  {k:"写",g:3,on:"シャ",kun:"うつす",m:"copy / photograph",s:5},
+  {k:"者",g:3,on:"シャ",kun:"もの",m:"person (suffix)",s:8},
+  {k:"主",g:3,on:"シュ・ス",kun:"ぬし・おも",m:"master / main",s:5},
+  {k:"守",g:3,on:"シュ・ス",kun:"まもる",m:"protect / guard",s:6},
+  {k:"取",g:3,on:"シュ",kun:"とる",m:"take",s:8},
+  {k:"酒",g:3,on:"シュ",kun:"さけ",m:"sake / alcohol",s:10},
+  {k:"受",g:3,on:"ジュ",kun:"うける",m:"receive",s:8},
+  {k:"州",g:3,on:"シュウ",kun:"す",m:"state / province",s:6},
+  {k:"拾",g:3,on:"シュウ・ジュウ",kun:"ひろう",m:"pick up",s:9},
+  {k:"終",g:3,on:"シュウ",kun:"おわる",m:"end / finish",s:11},
+  {k:"習",g:3,on:"シュウ",kun:"ならう",m:"learn / practice",s:11},
+  {k:"集",g:3,on:"シュウ",kun:"あつめる",m:"gather / collect",s:12},
+  {k:"住",g:3,on:"ジュウ",kun:"すむ",m:"live / reside",s:7},
+  {k:"重",g:3,on:"ジュウ・チョウ",kun:"おもい",m:"heavy / important",s:9},
+  {k:"所",g:3,on:"ショ",kun:"ところ",m:"place",s:8},
+  {k:"暑",g:3,on:"ショ",kun:"あつい",m:"hot (weather)",s:12},
+  {k:"助",g:3,on:"ジョ",kun:"たすける",m:"help",s:7},
+  {k:"昭",g:3,on:"ショウ",kun:"",m:"shining / Showa era",s:9},
+  {k:"消",g:3,on:"ショウ",kun:"きえる・けす",m:"erase / disappear",s:10},
+  {k:"商",g:3,on:"ショウ",kun:"あきなう",m:"commerce",s:11},
+  {k:"章",g:3,on:"ショウ",kun:"",m:"chapter / badge",s:11},
+  {k:"勝",g:3,on:"ショウ",kun:"かつ",m:"win",s:12},
+  {k:"乗",g:3,on:"ジョウ",kun:"のる",m:"ride",s:9},
+  {k:"植",g:3,on:"ショク",kun:"うえる",m:"plant",s:12},
+  {k:"申",g:3,on:"シン",kun:"もうす",m:"say (humble)",s:5},
+  {k:"身",g:3,on:"シン",kun:"み",m:"body / oneself",s:7},
+  {k:"神",g:3,on:"シン・ジン",kun:"かみ",m:"god / spirit",s:9},
+  {k:"真",g:3,on:"シン",kun:"ま",m:"truth / genuine",s:10},
+  {k:"深",g:3,on:"シン",kun:"ふかい",m:"deep",s:11},
+  {k:"進",g:3,on:"シン",kun:"すすむ",m:"advance / progress",s:11},
+  {k:"世",g:3,on:"セイ・セ",kun:"よ",m:"world / generation",s:5},
+  {k:"整",g:3,on:"セイ",kun:"ととのえる",m:"arrange / tidy",s:16},
+  {k:"昔",g:3,on:"セキ・シャク",kun:"むかし",m:"long ago",s:8},
+  {k:"全",g:3,on:"ゼン",kun:"まったく",m:"whole / complete",s:6},
+  {k:"相",g:3,on:"ソウ・ショウ",kun:"あい",m:"mutual / appearance",s:9},
+  {k:"送",g:3,on:"ソウ",kun:"おくる",m:"send",s:9},
+  {k:"想",g:3,on:"ソウ・サン",kun:"",m:"think / imagine",s:13},
+  {k:"息",g:3,on:"ソク",kun:"いき",m:"breath / son",s:10},
+  {k:"速",g:3,on:"ソク",kun:"はやい",m:"fast / speed",s:10},
+  {k:"族",g:3,on:"ゾク",kun:"",m:"tribe / family",s:11},
+  {k:"他",g:3,on:"タ",kun:"ほか",m:"other",s:5},
+  {k:"打",g:3,on:"ダ",kun:"うつ",m:"hit / strike",s:5},
+  {k:"対",g:3,on:"タイ・ツイ",kun:"",m:"versus / pair",s:7},
+  {k:"待",g:3,on:"タイ",kun:"まつ",m:"wait",s:9},
+  {k:"代",g:3,on:"ダイ・タイ",kun:"かわる・しろ",m:"replace / era",s:5},
+  {k:"第",g:3,on:"ダイ",kun:"",m:"ordinal prefix",s:11},
+  {k:"題",g:3,on:"ダイ",kun:"",m:"subject / title",s:18},
+  {k:"炭",g:3,on:"タン",kun:"すみ",m:"charcoal / coal",s:9},
+  {k:"短",g:3,on:"タン",kun:"みじかい",m:"short",s:12},
+  {k:"談",g:3,on:"ダン",kun:"",m:"talk / discuss",s:15},
+  {k:"着",g:3,on:"チャク・ジャク",kun:"きる・つく",m:"wear / arrive",s:12},
+  {k:"注",g:3,on:"チュウ",kun:"そそぐ",m:"pour / note",s:8},
+  {k:"柱",g:3,on:"チュウ",kun:"はしら",m:"pillar / column",s:9},
+  {k:"丁",g:3,on:"チョウ・テイ",kun:"",m:"even / block",s:2},
+  {k:"帳",g:3,on:"チョウ",kun:"",m:"notebook",s:11},
+  {k:"調",g:3,on:"チョウ",kun:"しらべる",m:"investigate / tune",s:15},
+  {k:"追",g:3,on:"ツイ",kun:"おう",m:"chase / pursue",s:9},
+  {k:"定",g:3,on:"テイ・ジョウ",kun:"さだめる",m:"fixed / decided",s:8},
+  {k:"庭",g:3,on:"テイ",kun:"にわ",m:"garden",s:10},
+  {k:"笛",g:3,on:"テキ",kun:"ふえ",m:"flute / whistle",s:11},
+  {k:"鉄",g:3,on:"テツ",kun:"",m:"iron",s:13},
+  {k:"転",g:3,on:"テン",kun:"ころぶ",m:"roll / change",s:11},
+  {k:"都",g:3,on:"ト・ツ",kun:"みやこ",m:"capital",s:11},
+  {k:"度",g:3,on:"ド・ト",kun:"たび",m:"degree / time",s:9},
+  {k:"投",g:3,on:"トウ",kun:"なげる",m:"throw",s:7},
+  {k:"豆",g:3,on:"ズ・トウ",kun:"まめ",m:"bean",s:7},
+  {k:"島",g:3,on:"トウ",kun:"しま",m:"island",s:10},
+  {k:"湯",g:3,on:"トウ",kun:"ゆ",m:"hot water",s:12},
+  {k:"登",g:3,on:"トウ・ト",kun:"のぼる",m:"climb",s:12},
+  {k:"等",g:3,on:"トウ",kun:"など・ひとしい",m:"equal / etc.",s:12},
+  {k:"動",g:3,on:"ドウ",kun:"うごく",m:"move",s:11},
+  {k:"童",g:3,on:"ドウ",kun:"わらべ",m:"child",s:12},
+  {k:"農",g:3,on:"ノウ",kun:"",m:"agriculture",s:13},
+  {k:"波",g:3,on:"ハ",kun:"なみ",m:"wave",s:8},
+  {k:"配",g:3,on:"ハイ",kun:"くばる",m:"distribute",s:10},
+  {k:"倍",g:3,on:"バイ",kun:"",m:"double / times",s:10},
+  {k:"箱",g:3,on:"ハコ",kun:"はこ",m:"box",s:15},
+  {k:"畑",g:3,on:"",kun:"はたけ・はた",m:"dry field",s:9},
+  {k:"発",g:3,on:"ハツ・ホツ",kun:"",m:"emit / depart",s:9},
+  {k:"反",g:3,on:"ハン・タン",kun:"そる",m:"anti- / opposite",s:4},
+  {k:"坂",g:3,on:"ハン",kun:"さか",m:"slope / hill",s:7},
+  {k:"板",g:3,on:"ハン・バン",kun:"いた",m:"board / plank",s:8},
+  {k:"皮",g:3,on:"ヒ",kun:"かわ",m:"skin / leather",s:5},
+  {k:"悲",g:3,on:"ヒ",kun:"かなしい",m:"sad",s:12},
+  {k:"美",g:3,on:"ビ・ミ",kun:"うつくしい",m:"beautiful",s:9},
+  {k:"鼻",g:3,on:"ビ",kun:"はな",m:"nose",s:14},
+  {k:"筆",g:3,on:"ヒツ",kun:"ふで",m:"writing brush",s:12},
+  {k:"氷",g:3,on:"ヒョウ",kun:"こおり",m:"ice",s:5},
+  {k:"表",g:3,on:"ヒョウ",kun:"おもて・あらわす",m:"surface / table",s:8},
+  {k:"秒",g:3,on:"ビョウ",kun:"",m:"second (time)",s:9},
+  {k:"病",g:3,on:"ビョウ・ヘイ",kun:"やむ",m:"illness",s:10},
+  {k:"品",g:3,on:"ヒン",kun:"しな",m:"goods / article",s:9},
+  {k:"負",g:3,on:"フ",kun:"まける",m:"lose / carry",s:9},
+  {k:"部",g:3,on:"ブ",kun:"",m:"section / part",s:11},
+  {k:"服",g:3,on:"フク",kun:"",m:"clothes",s:8},
+  {k:"福",g:3,on:"フク",kun:"",m:"fortune / happiness",s:13},
+  {k:"物",g:3,on:"ブツ・モツ",kun:"もの",m:"thing / object",s:8},
+  {k:"平",g:3,on:"ヘイ・ビョウ",kun:"たいら・ひら",m:"flat / peace",s:5},
+  {k:"返",g:3,on:"ヘン",kun:"かえす",m:"return",s:7},
+  {k:"勉",g:3,on:"ベン",kun:"",m:"study hard",s:10},
+  {k:"放",g:3,on:"ホウ",kun:"はなす・ほうる",m:"release",s:8},
+  {k:"味",g:3,on:"ミ",kun:"あじ",m:"taste / flavour",s:8},
+  {k:"命",g:3,on:"メイ・ミョウ",kun:"いのち",m:"life / command",s:8},
+  {k:"面",g:3,on:"メン",kun:"おも・おもて",m:"face / surface",s:9},
+  {k:"問",g:3,on:"モン",kun:"とう",m:"question",s:11},
+  {k:"役",g:3,on:"ヤク・エキ",kun:"",m:"role / duty",s:7},
+  {k:"薬",g:3,on:"ヤク",kun:"くすり",m:"medicine",s:16},
+  {k:"由",g:3,on:"ユ・ユウ・ユイ",kun:"よし",m:"reason / cause",s:5},
+  {k:"油",g:3,on:"ユ",kun:"あぶら",m:"oil",s:8},
+  {k:"有",g:3,on:"ユウ・ウ",kun:"ある",m:"exist / have",s:6},
+  {k:"遊",g:3,on:"ユウ",kun:"あそぶ",m:"play",s:12},
+  {k:"予",g:3,on:"ヨ",kun:"",m:"previous / in advance",s:4},
+  {k:"洋",g:3,on:"ヨウ",kun:"",m:"ocean / Western",s:9},
+  {k:"葉",g:3,on:"ヨウ",kun:"は",m:"leaf",s:12},
+  {k:"陽",g:3,on:"ヨウ",kun:"",m:"sun / positive",s:12},
+  {k:"様",g:3,on:"ヨウ",kun:"さま",m:"manner / Mr/Mrs",s:14},
+  {k:"落",g:3,on:"ラク",kun:"おちる",m:"fall / drop",s:12},
+  {k:"流",g:3,on:"リュウ・ル",kun:"ながれる",m:"flow",s:10},
+  {k:"旅",g:3,on:"リョ",kun:"たび",m:"travel",s:10},
+  {k:"両",g:3,on:"リョウ",kun:"",m:"both",s:6},
+  {k:"緑",g:3,on:"リョク・ロク",kun:"みどり",m:"green",s:14},
+  {k:"礼",g:3,on:"レイ・ライ",kun:"",m:"gratitude / bow",s:5},
+  {k:"列",g:3,on:"レツ",kun:"",m:"row / line",s:6},
+  {k:"練",g:3,on:"レン",kun:"ねる",m:"train / knead",s:14},
+  {k:"路",g:3,on:"ロ",kun:"じ",m:"road / path",s:13},
+  {k:"和",g:3,on:"ワ・オ",kun:"やわらぐ",m:"harmony / Japan",s:8},
+];
+
 // ═══════════════════════════════════════════════════════
 // COMBINED DATASET & STATE
 // ═══════════════════════════════════════════════════════
-const ALL_KANJI = [...K1, ...K2];
+const ALL_KANJI = [...K1, ...K2, ...K3];
 
 let mode         = 'browse';
-let gradeFilter  = 'all';  // 'all' | 1 | 2
+let gradeFilter  = 'all';  // 'all' | 1 | 2 | 3
 let detailIdx    = null;
 let detailList   = null;
 let browseQuery  = '';
@@ -674,9 +879,13 @@ updateSidebarStats();
 function setGrade(g, el) {
   gradeFilter = g;
   detailIdx = null;
+  browseQuery = '';  // clear search when switching grade
   document.querySelectorAll('[id^="filter-"]').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   updateSidebarStats();
+  // Force browse toolbar to rebuild for new grade
+  const grid = document.getElementById('browse-grid');
+  if (grid) grid.parentElement.innerHTML = '';
   if (mode === 'flashcard') initFlashcard();
   if (mode === 'quiz') initQuiz();
   render();
@@ -707,11 +916,26 @@ function render() {
 function filteredList() {
   let list = activeKanji();
   if (browseQuery) {
-    const q = browseQuery.toLowerCase();
-    list = list.filter(k =>
-      k.k.includes(q) || k.m.toLowerCase().includes(q) ||
-      k.on.includes(q) || k.kun.includes(q)
-    );
+    const q = browseQuery.trim();
+    if (q) {
+      const ql = q.toLowerCase();
+      list = list.filter(k => {
+        // Direct kanji match
+        if (k.k === q) return true;
+        // Meaning (English) — case-insensitive partial
+        if (k.m.toLowerCase().includes(ql)) return true;
+        // On-yomi — search each reading individually (split on ・)
+        const onReadings = k.on.split('・').map(r => r.trim());
+        if (onReadings.some(r => r.includes(q))) return true;
+        // Kun-yomi — same, also strip okurigana markers (after -)
+        const kunReadings = k.kun.split('・').map(r => r.trim().split('-')[0]);
+        if (kunReadings.some(r => r.includes(q))) return true;
+        // Stroke count — e.g. "12" or "12画"
+        const sQuery = q.replace('画','').trim();
+        if (sQuery && !isNaN(sQuery) && k.s === Number(sQuery)) return true;
+        return false;
+      });
+    }
   }
   if (browseSort==='strokes') list.sort((a,b)=>a.s-b.s);
   else if (browseSort==='alpha') list.sort((a,b)=>a.k.localeCompare(b.k,'ja'));
@@ -721,37 +945,83 @@ function filteredList() {
 function renderBrowse(c) {
   if (detailIdx !== null) { renderDetail(c); return; }
 
-  const list = filteredList();
-  c.innerHTML = `
-    <div class="legend">
-      <span><span class="legend-dot" style="background:var(--red)"></span>音読み on-yomi</span>
-      <span><span class="legend-dot" style="background:var(--blue)"></span>訓読み kun-yomi</span>
-    </div>
-    <div class="browse-toolbar">
-      <div class="search-wrap">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--ink4)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-        <input type="text" placeholder="Search kanji, meaning, reading…" value="${browseQuery}"
-          oninput="browseQuery=this.value; renderBrowse(document.getElementById('content'))">
+  // First visit: build the full shell (toolbar + grid container)
+  // Subsequent calls (e.g. from oninput): only refresh the grid
+  if (!document.getElementById('browse-grid')) {
+    c.innerHTML = `
+      <div class="legend">
+        <span><span class="legend-dot" style="background:var(--red)"></span>音読み on-yomi</span>
+        <span><span class="legend-dot" style="background:var(--blue)"></span>訓読み kun-yomi</span>
       </div>
-      <select class="sel" onchange="browseSort=this.value; renderBrowse(document.getElementById('content'))">
-        <option value="default" ${browseSort==='default'?'selected':''}>Default order</option>
-        <option value="strokes" ${browseSort==='strokes'?'selected':''}>By strokes</option>
-        <option value="alpha"   ${browseSort==='alpha'  ?'selected':''}>Alphabetical</option>
-      </select>
-      <span class="result-count">${list.length} / ${activeKanji().length}</span>
-    </div>
-    <div class="kanji-grid">
-      ${list.length ? list.map((k,i) => `
-        <div class="kcard" onclick="openDetail(${i})">
-          <span class="k-grade" style="background:var(--grade${k.g})">${k.g}</span>
-          <span class="k-strokes">${k.s}画</span>
-          <div class="k-char">${k.k}</div>
-          <div class="k-on">${k.on}</div>
-          <div class="k-kun">${k.kun||'—'}</div>
-          <div class="k-mean">${k.m}</div>
+      <div class="browse-toolbar">
+        <div class="search-wrap" id="search-wrap">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="color:var(--ink4)"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input id="browse-search" type="text" placeholder="kanji · meaning · reading · strokes (e.g. 12)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+          <button id="search-clear" onclick="clearSearch()" title="Clear" style="display:none;background:none;border:none;cursor:pointer;padding:0 2px;color:var(--ink4);font-size:1rem;line-height:1">✕</button>
         </div>
-      `).join('') : `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink3)">No results.</div>`}
-    </div>`;
+        <select class="sel" id="browse-sort-sel">
+          <option value="default">Default order</option>
+          <option value="strokes">By strokes</option>
+          <option value="alpha">Alphabetical</option>
+        </select>
+        <span class="result-count" id="browse-count"></span>
+      </div>
+      <div id="browse-grid" class="kanji-grid"></div>`;
+
+    // Wire up events once — never recreate the input
+    const input = document.getElementById('browse-search');
+    const sel   = document.getElementById('browse-sort-sel');
+    const clear = document.getElementById('search-clear');
+
+    input.value = browseQuery;
+    sel.value   = browseSort;
+    if (browseQuery) clear.style.display = 'block';
+
+    input.addEventListener('input', () => {
+      browseQuery = input.value;
+      clear.style.display = browseQuery ? 'block' : 'none';
+      refreshGrid();
+    });
+    sel.addEventListener('change', () => {
+      browseSort = sel.value;
+      refreshGrid();
+    });
+  }
+
+  refreshGrid();
+}
+
+function clearSearch() {
+  browseQuery = '';
+  const input = document.getElementById('browse-search');
+  const clear = document.getElementById('search-clear');
+  if (input) { input.value = ''; input.focus(); }
+  if (clear) clear.style.display = 'none';
+  refreshGrid();
+}
+
+function refreshGrid() {
+  const list  = filteredList();
+  const grid  = document.getElementById('browse-grid');
+  const count = document.getElementById('browse-count');
+  if (!grid) return;
+
+  count.textContent = `${list.length} / ${activeKanji().length}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--ink3)">No results for "<strong>${browseQuery}</strong>".</div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map((k, i) => `
+    <div class="kcard" onclick="openDetail(${i})">
+      <span class="k-grade" style="background:var(--grade${k.g})">${k.g}</span>
+      <span class="k-strokes">${k.s}画</span>
+      <div class="k-char">${k.k}</div>
+      <div class="k-on">${k.on}</div>
+      <div class="k-kun">${k.kun||'—'}</div>
+      <div class="k-mean">${k.m}</div>
+    </div>`).join('');
 }
 
 function openDetail(idx) {
@@ -777,7 +1047,7 @@ function renderDetail(c) {
         <div class="detail-top">
           <div class="detail-kanji-col">
             <div class="detail-big-char">${k.k}</div>
-            <div class="detail-grade-pill" style="background:${k.g===1?'var(--grade1-bg)':'var(--grade2-bg)'};color:${k.g===1?'var(--grade1)':'var(--grade2)'};border-color:${k.g===1?'var(--grade1-border)':'var(--grade2-border)'}">Grade ${k.g}</div>
+            <div class="detail-grade-pill" style="background:var(--grade${k.g}-bg);color:var(--grade${k.g});border-color:var(--grade${k.g}-border)">Grade ${k.g}</div>
             <div class="detail-strokes-label">${k.s} strokes</div>
           </div>
           <div class="detail-readings-col">
@@ -963,7 +1233,7 @@ function renderFlashcard(c) {
         <div class="fc-prog-label">${fcIdx+1} / ${fcList.length}</div>
       </div>
       <div class="flashcard" onclick="flipCard()">
-        <div class="fc-grade-pill" style="background:${k.g===1?'var(--grade1-bg)':'var(--grade2-bg)'};color:${k.g===1?'var(--grade1)':'var(--grade2)'}">Grade ${k.g} · ${k.s} strokes</div>
+        <div class="fc-grade-pill" style="background:var(--grade${k.g}-bg);color:var(--grade${k.g})">Grade ${k.g} · ${k.s} strokes</div>
         <div class="fc-kanji">${k.k}</div>
         ${!fcFlipped ? `<div class="fc-hint">
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5"/></svg>
