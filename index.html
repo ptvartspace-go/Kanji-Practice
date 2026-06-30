@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>教育漢字 — Grades 1 & 2</title>
+<title>教育漢字 — Grades 1–4</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@400;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
 <style>
@@ -28,12 +28,15 @@
   --grade1: #b83232;
   --grade2: #c07020;
   --grade3: #1f7a3a;
+  --grade4: #2864a8;
   --grade1-bg: #fdf0f0;
   --grade2-bg: #fef4e8;
   --grade3-bg: #eef8f1;
+  --grade4-bg: #edf3fb;
   --grade1-border: #e8c0b0;
   --grade2-border: #e8d0a0;
   --grade3-border: #b0dcc0;
+  --grade4-border: #b0cce8;
   --shadow:   0 2px 12px rgba(0,0,0,0.07);
 }
 
@@ -361,9 +364,9 @@ body {
   <header class="topbar">
     <div>
       <div class="topbar-title">教育漢字</div>
-      <div class="topbar-sub">Grades 1–3 · Primary School</div>
+      <div class="topbar-sub">Grades 1–4 · Primary School</div>
     </div>
-    <div class="topbar-badge">438 kanji</div>
+    <div class="topbar-badge">640 kanji</div>
   </header>
 
   <nav class="sidebar">
@@ -372,10 +375,11 @@ body {
     <div class="nav-btn"        id="nav-flashcard"  onclick="switchMode('flashcard')"><div class="nav-dot"></div><span>Flashcards</span></div>
     <div class="nav-btn"        id="nav-quiz"       onclick="switchMode('quiz')"><div class="nav-dot"></div><span>Quiz</span></div>
     <div class="sidebar-label">Grade filter</div>
-    <div class="nav-btn active" id="filter-all" onclick="setGrade('all',this)"><div class="nav-dot" style="background:var(--gold)"></div><span>All grades</span><span class="nav-count">438</span></div>
+    <div class="nav-btn active" id="filter-all" onclick="setGrade('all',this)"><div class="nav-dot" style="background:var(--gold)"></div><span>All grades</span><span class="nav-count">640</span></div>
     <div class="nav-btn" id="filter-1" onclick="setGrade(1,this)"><div class="nav-dot" style="background:var(--grade1)"></div><span>Grade 1</span><span class="nav-count">80</span></div>
     <div class="nav-btn" id="filter-2" onclick="setGrade(2,this)"><div class="nav-dot" style="background:var(--grade2)"></div><span>Grade 2</span><span class="nav-count">160</span></div>
     <div class="nav-btn" id="filter-3" onclick="setGrade(3,this)"><div class="nav-dot" style="background:var(--grade3)"></div><span>Grade 3</span><span class="nav-count">198</span></div>
+    <div class="nav-btn" id="filter-4" onclick="setGrade(4,this)"><div class="nav-dot" style="background:var(--grade4)"></div><span>Grade 4</span><span class="nav-count">202</span></div>
     <div class="sidebar-stats">
       <div class="stat-row"><span>Showing</span><span class="stat-val" id="sTotal">240</span></div>
       <div class="stat-row"><span>Avg. strokes</span><span class="stat-val" id="sAvg">—</span></div>
@@ -844,13 +848,218 @@ const K3 = [
   {k:"和",g:3,on:"ワ・オ",kun:"やわらぐ",m:"harmony / Japan",s:8},
 ];
 
+const K4 = [
+  {k:"愛",g:4,on:"アイ",kun:"",m:"love",s:13},
+  {k:"案",g:4,on:"アン",kun:"",m:"plan / proposal",s:10},
+  {k:"以",g:4,on:"イ",kun:"",m:"by means of",s:5},
+  {k:"衣",g:4,on:"イ",kun:"ころも",m:"clothing",s:6},
+  {k:"位",g:4,on:"イ",kun:"くらい",m:"rank / position",s:7},
+  {k:"茨",g:4,on:"シ",kun:"いばら",m:"thorn / bramble",s:9},
+  {k:"印",g:4,on:"イン",kun:"しるし",m:"stamp / mark",s:6},
+  {k:"英",g:4,on:"エイ",kun:"",m:"England / hero",s:8},
+  {k:"栄",g:4,on:"エイ",kun:"さかえる",m:"flourish",s:9},
+  {k:"媛",g:4,on:"エン",kun:"ひめ",m:"princess",s:12},
+  {k:"塩",g:4,on:"エン",kun:"しお",m:"salt",s:13},
+  {k:"岡",g:4,on:"",kun:"おか",m:"hill",s:8},
+  {k:"億",g:4,on:"オク",kun:"",m:"hundred million",s:15},
+  {k:"加",g:4,on:"カ",kun:"くわえる",m:"add",s:5},
+  {k:"果",g:4,on:"カ",kun:"はたす・くだもの",m:"fruit / result",s:8},
+  {k:"貨",g:4,on:"カ",kun:"",m:"goods / money",s:11},
+  {k:"課",g:4,on:"カ",kun:"",m:"lesson / section",s:15},
+  {k:"芽",g:4,on:"ガ",kun:"め",m:"bud / sprout",s:8},
+  {k:"賀",g:4,on:"ガ",kun:"",m:"congratulate",s:12},
+  {k:"改",g:4,on:"カイ",kun:"あらためる",m:"reform / revise",s:7},
+  {k:"械",g:4,on:"カイ",kun:"",m:"machine",s:11},
+  {k:"害",g:4,on:"ガイ",kun:"",m:"harm / damage",s:10},
+  {k:"街",g:4,on:"ガイ・カイ",kun:"まち",m:"street / town",s:12},
+  {k:"各",g:4,on:"カク",kun:"おのおの",m:"each / every",s:6},
+  {k:"覚",g:4,on:"カク",kun:"おぼえる",m:"memorize / awake",s:12},
+  {k:"潟",g:4,on:"セキ",kun:"かた",m:"lagoon / tideland",s:15},
+  {k:"完",g:4,on:"カン",kun:"",m:"complete",s:7},
+  {k:"官",g:4,on:"カン",kun:"",m:"government official",s:8},
+  {k:"管",g:4,on:"カン",kun:"くだ",m:"pipe / manage",s:14},
+  {k:"関",g:4,on:"カン",kun:"せき",m:"related / barrier",s:14},
+  {k:"観",g:4,on:"カン",kun:"",m:"observe / view",s:18},
+  {k:"願",g:4,on:"ガン",kun:"ねがう",m:"wish / request",s:19},
+  {k:"岐",g:4,on:"キ",kun:"",m:"branch / fork",s:7},
+  {k:"希",g:4,on:"キ",kun:"まれ",m:"hope / rare",s:7},
+  {k:"季",g:4,on:"キ",kun:"",m:"season",s:8},
+  {k:"旗",g:4,on:"キ",kun:"はた",m:"flag",s:14},
+  {k:"器",g:4,on:"キ",kun:"うつわ",m:"vessel / utensil",s:15},
+  {k:"機",g:4,on:"キ",kun:"はた",m:"machine / opportunity",s:16},
+  {k:"議",g:4,on:"ギ",kun:"",m:"discuss / deliberate",s:20},
+  {k:"求",g:4,on:"キュウ",kun:"もとめる",m:"seek / request",s:7},
+  {k:"泣",g:4,on:"キュウ",kun:"なく",m:"cry / weep",s:8},
+  {k:"給",g:4,on:"キュウ",kun:"",m:"supply / salary",s:12},
+  {k:"挙",g:4,on:"キョ",kun:"あげる",m:"raise / list",s:10},
+  {k:"漁",g:4,on:"ギョ・リョウ",kun:"",m:"fishing",s:14},
+  {k:"共",g:4,on:"キョウ",kun:"とも",m:"together / both",s:6},
+  {k:"協",g:4,on:"キョウ",kun:"",m:"cooperate",s:8},
+  {k:"鏡",g:4,on:"キョウ",kun:"かがみ",m:"mirror",s:19},
+  {k:"競",g:4,on:"キョウ・ケイ",kun:"きそう",m:"compete",s:20},
+  {k:"極",g:4,on:"キョク・ゴク",kun:"きわめる",m:"extreme / pole",s:12},
+  {k:"熊",g:4,on:"",kun:"くま",m:"bear",s:14},
+  {k:"訓",g:4,on:"クン",kun:"",m:"instruction / Japanese reading",s:10},
+  {k:"軍",g:4,on:"グン",kun:"",m:"army / military",s:9},
+  {k:"郡",g:4,on:"グン",kun:"",m:"county",s:10},
+  {k:"群",g:4,on:"グン",kun:"むれ",m:"group / flock",s:13},
+  {k:"径",g:4,on:"ケイ",kun:"",m:"diameter / path",s:8},
+  {k:"景",g:4,on:"ケイ",kun:"",m:"scenery",s:12},
+  {k:"芸",g:4,on:"ゲイ",kun:"",m:"art / performance",s:7},
+  {k:"欠",g:4,on:"ケツ",kun:"かける",m:"lack / absence",s:4},
+  {k:"結",g:4,on:"ケツ",kun:"むすぶ",m:"tie / result",s:12},
+  {k:"建",g:4,on:"ケン・コン",kun:"たてる",m:"build",s:9},
+  {k:"健",g:4,on:"ケン",kun:"すこやか",m:"healthy",s:11},
+  {k:"験",g:4,on:"ケン・ゲン",kun:"",m:"test / experience",s:18},
+  {k:"固",g:4,on:"コ",kun:"かためる",m:"harden / solid",s:8},
+  {k:"功",g:4,on:"コウ・ク",kun:"",m:"achievement",s:5},
+  {k:"好",g:4,on:"コウ",kun:"すき・このむ",m:"fond / like",s:6},
+  {k:"香",g:4,on:"コウ・キョウ",kun:"か・かおり",m:"fragrance",s:9},
+  {k:"候",g:4,on:"コウ",kun:"",m:"season / climate",s:10},
+  {k:"康",g:4,on:"コウ",kun:"",m:"peace / health",s:11},
+  {k:"佐",g:4,on:"サ",kun:"",m:"assist",s:7},
+  {k:"差",g:4,on:"サ",kun:"さす",m:"difference / point",s:10},
+  {k:"菜",g:4,on:"サイ",kun:"な",m:"vegetable",s:11},
+  {k:"最",g:4,on:"サイ",kun:"もっとも",m:"most / utmost",s:12},
+  {k:"埼",g:4,on:"",kun:"さき",m:"promontory",s:11},
+  {k:"材",g:4,on:"ザイ",kun:"",m:"material / timber",s:7},
+  {k:"崎",g:4,on:"",kun:"さき",m:"cape / promontory",s:11},
+  {k:"昨",g:4,on:"サク",kun:"",m:"yesterday / previous",s:9},
+  {k:"札",g:4,on:"サツ",kun:"ふだ",m:"tag / bill / letter",s:5},
+  {k:"刷",g:4,on:"サツ",kun:"する",m:"print",s:8},
+  {k:"察",g:4,on:"サツ",kun:"",m:"guess / inspect",s:14},
+  {k:"参",g:4,on:"サン",kun:"まいる",m:"visit / three (formal)",s:8},
+  {k:"産",g:4,on:"サン",kun:"うむ",m:"produce / give birth",s:11},
+  {k:"散",g:4,on:"サン",kun:"ちる",m:"scatter",s:12},
+  {k:"残",g:4,on:"ザン",kun:"のこる",m:"remain / leftover",s:10},
+  {k:"氏",g:4,on:"シ",kun:"うじ",m:"Mr. / clan",s:4},
+  {k:"司",g:4,on:"シ",kun:"",m:"director / administer",s:5},
+  {k:"試",g:4,on:"シ",kun:"こころみる",m:"try / test",s:13},
+  {k:"児",g:4,on:"ジ・ニ",kun:"",m:"child",s:7},
+  {k:"治",g:4,on:"ジ・チ",kun:"おさめる",m:"govern / cure",s:8},
+  {k:"滋",g:4,on:"ジ",kun:"",m:"nourishing",s:12},
+  {k:"辞",g:4,on:"ジ",kun:"やめる",m:"resign / dictionary",s:13},
+  {k:"鹿",g:4,on:"",kun:"しか",m:"deer",s:11},
+  {k:"失",g:4,on:"シツ",kun:"うしなう",m:"lose / mistake",s:5},
+  {k:"借",g:4,on:"シャク",kun:"かりる",m:"borrow",s:10},
+  {k:"種",g:4,on:"シュ",kun:"たね",m:"seed / kind",s:14},
+  {k:"周",g:4,on:"シュウ",kun:"まわり",m:"circumference",s:8},
+  {k:"祝",g:4,on:"シュク・シュウ",kun:"いわう",m:"celebrate",s:9},
+  {k:"順",g:4,on:"ジュン",kun:"",m:"order / obey",s:12},
+  {k:"初",g:4,on:"ショ",kun:"はじめ・はつ",m:"first / beginning",s:7},
+  {k:"松",g:4,on:"ショウ",kun:"まつ",m:"pine tree",s:8},
+  {k:"笑",g:4,on:"ショウ",kun:"わらう",m:"laugh / smile",s:10},
+  {k:"唱",g:4,on:"ショウ",kun:"となえる",m:"chant / sing",s:11},
+  {k:"焼",g:4,on:"ショウ",kun:"やく",m:"burn / bake",s:12},
+  {k:"照",g:4,on:"ショウ",kun:"てらす",m:"shine",s:13},
+  {k:"城",g:4,on:"ジョウ",kun:"しろ",m:"castle",s:9},
+  {k:"縄",g:4,on:"ジョウ",kun:"なわ",m:"rope",s:15},
+  {k:"臣",g:4,on:"シン・ジン",kun:"",m:"retainer / subject",s:7},
+  {k:"信",g:4,on:"シン",kun:"",m:"faith / trust",s:9},
+  {k:"井",g:4,on:"セイ・ショウ",kun:"い",m:"well",s:4},
+  {k:"成",g:4,on:"セイ・ジョウ",kun:"なる",m:"become",s:6},
+  {k:"省",g:4,on:"セイ・ショウ",kun:"はぶく",m:"ministry / omit",s:9},
+  {k:"清",g:4,on:"セイ・ショウ",kun:"きよい",m:"pure / clean",s:11},
+  {k:"静",g:4,on:"セイ・ジョウ",kun:"しずか",m:"quiet / still",s:14},
+  {k:"席",g:4,on:"セキ",kun:"",m:"seat",s:10},
+  {k:"積",g:4,on:"セキ",kun:"つむ",m:"pile up",s:16},
+  {k:"折",g:4,on:"セツ",kun:"おる",m:"fold / break",s:7},
+  {k:"節",g:4,on:"セツ・セチ",kun:"ふし",m:"joint / season",s:13},
+  {k:"説",g:4,on:"セツ・ゼイ",kun:"とく",m:"explain / theory",s:14},
+  {k:"浅",g:4,on:"セン",kun:"あさい",m:"shallow",s:9},
+  {k:"戦",g:4,on:"セン",kun:"たたかう",m:"war / battle",s:13},
+  {k:"選",g:4,on:"セン",kun:"えらぶ",m:"choose / select",s:15},
+  {k:"然",g:4,on:"ゼン・ネン",kun:"",m:"so / nature",s:12},
+  {k:"争",g:4,on:"ソウ",kun:"あらそう",m:"dispute / compete",s:6},
+  {k:"倉",g:4,on:"ソウ",kun:"くら",m:"storehouse",s:10},
+  {k:"巣",g:4,on:"ソウ",kun:"す",m:"nest",s:11},
+  {k:"束",g:4,on:"ソク",kun:"たば",m:"bundle / bind",s:7},
+  {k:"側",g:4,on:"ソク",kun:"かわ",m:"side",s:11},
+  {k:"続",g:4,on:"ゾク",kun:"つづく",m:"continue",s:13},
+  {k:"卒",g:4,on:"ソツ",kun:"",m:"graduate / soldier",s:9},
+  {k:"孫",g:4,on:"ソン",kun:"まご",m:"grandchild",s:10},
+  {k:"帯",g:4,on:"タイ",kun:"おびる",m:"belt / carry",s:10},
+  {k:"隊",g:4,on:"タイ",kun:"",m:"troops / group",s:12},
+  {k:"達",g:4,on:"タツ",kun:"",m:"reach / attain",s:12},
+  {k:"単",g:4,on:"タン",kun:"",m:"single / simple",s:9},
+  {k:"置",g:4,on:"チ",kun:"おく",m:"place / put",s:13},
+  {k:"仲",g:4,on:"チュウ",kun:"なか",m:"relationship / middle",s:6},
+  {k:"沖",g:4,on:"チュウ",kun:"おき",m:"offshore / open sea",s:7},
+  {k:"兆",g:4,on:"チョウ",kun:"きざす",m:"trillion / omen",s:6},
+  {k:"低",g:4,on:"テイ",kun:"ひくい",m:"low",s:7},
+  {k:"底",g:4,on:"テイ",kun:"そこ",m:"bottom",s:8},
+  {k:"的",g:4,on:"テキ",kun:"まと",m:"target / -ish",s:8},
+  {k:"典",g:4,on:"テン",kun:"",m:"ceremony / dictionary",s:8},
+  {k:"伝",g:4,on:"デン",kun:"つたえる",m:"convey / tradition",s:6},
+  {k:"徒",g:4,on:"ト",kun:"",m:"follower / on foot",s:10},
+  {k:"努",g:4,on:"ド",kun:"つとめる",m:"strive / effort",s:7},
+  {k:"灯",g:4,on:"トウ",kun:"あかり",m:"lamp / light",s:6},
+  {k:"働",g:4,on:"ドウ",kun:"はたらく",m:"work",s:13},
+  {k:"特",g:4,on:"トク",kun:"",m:"special",s:10},
+  {k:"徳",g:4,on:"トク",kun:"",m:"virtue / morality",s:14},
+  {k:"栃",g:4,on:"",kun:"とち",m:"horse chestnut",s:9},
+  {k:"奈",g:4,on:"ナ・ナイ",kun:"",m:"Nara",s:8},
+  {k:"梨",g:4,on:"リ",kun:"なし",m:"pear",s:11},
+  {k:"熱",g:4,on:"ネツ",kun:"あつい",m:"heat / fever",s:15},
+  {k:"念",g:4,on:"ネン",kun:"",m:"thought / memory",s:8},
+  {k:"敗",g:4,on:"ハイ",kun:"やぶれる",m:"defeat / fail",s:11},
+  {k:"梅",g:4,on:"バイ",kun:"うめ",m:"plum",s:10},
+  {k:"博",g:4,on:"ハク・バク",kun:"",m:"broad / doctor",s:12},
+  {k:"阪",g:4,on:"ハン",kun:"",m:"slope / Osaka",s:7},
+  {k:"飯",g:4,on:"ハン",kun:"めし",m:"rice / meal",s:12},
+  {k:"飛",g:4,on:"ヒ",kun:"とぶ",m:"fly",s:9},
+  {k:"必",g:4,on:"ヒツ",kun:"かならず",m:"certain / inevitable",s:5},
+  {k:"票",g:4,on:"ヒョウ",kun:"",m:"vote / ballot",s:11},
+  {k:"標",g:4,on:"ヒョウ",kun:"",m:"mark / sign",s:15},
+  {k:"不",g:4,on:"フ・ブ",kun:"",m:"not / un-",s:4},
+  {k:"夫",g:4,on:"フ・フウ",kun:"おっと",m:"husband / man",s:4},
+  {k:"付",g:4,on:"フ",kun:"つける",m:"attach",s:5},
+  {k:"府",g:4,on:"フ",kun:"",m:"urban prefecture",s:8},
+  {k:"阜",g:4,on:"フ",kun:"",m:"hill (Gifu)",s:8},
+  {k:"富",g:4,on:"フ・フウ",kun:"とみ・とむ",m:"wealth / abundant",s:12},
+  {k:"副",g:4,on:"フク",kun:"",m:"vice / deputy",s:11},
+  {k:"兵",g:4,on:"ヘイ・ヒョウ",kun:"",m:"soldier",s:7},
+  {k:"別",g:4,on:"ベツ",kun:"わかれる",m:"separate / different",s:7},
+  {k:"辺",g:4,on:"ヘン",kun:"あたり",m:"area / vicinity",s:5},
+  {k:"変",g:4,on:"ヘン",kun:"かわる",m:"change",s:9},
+  {k:"便",g:4,on:"ベン・ビン",kun:"たより",m:"convenience / mail",s:9},
+  {k:"包",g:4,on:"ホウ",kun:"つつむ",m:"wrap",s:5},
+  {k:"法",g:4,on:"ホウ・ハッ",kun:"",m:"law / method",s:8},
+  {k:"望",g:4,on:"ボウ・モウ",kun:"のぞむ",m:"hope / desire",s:11},
+  {k:"牧",g:4,on:"ボク",kun:"まき",m:"pasture",s:8},
+  {k:"末",g:4,on:"マツ・バツ",kun:"すえ",m:"end / tip",s:5},
+  {k:"満",g:4,on:"マン",kun:"みちる",m:"full / satisfy",s:12},
+  {k:"未",g:4,on:"ミ",kun:"いまだ",m:"not yet",s:5},
+  {k:"民",g:4,on:"ミン",kun:"たみ",m:"people",s:5},
+  {k:"無",g:4,on:"ム・ブ",kun:"ない",m:"nothing / without",s:12},
+  {k:"約",g:4,on:"ヤク",kun:"",m:"promise / approximately",s:9},
+  {k:"勇",g:4,on:"ユウ",kun:"いさましい",m:"brave / courage",s:9},
+  {k:"要",g:4,on:"ヨウ",kun:"いる",m:"need / main point",s:9},
+  {k:"養",g:4,on:"ヨウ",kun:"やしなう",m:"nurture / foster",s:15},
+  {k:"浴",g:4,on:"ヨク",kun:"あびる",m:"bathe",s:10},
+  {k:"利",g:4,on:"リ",kun:"きく",m:"benefit / sharp",s:7},
+  {k:"陸",g:4,on:"リク",kun:"",m:"land",s:11},
+  {k:"良",g:4,on:"リョウ",kun:"よい",m:"good",s:7},
+  {k:"料",g:4,on:"リョウ",kun:"",m:"fee / material",s:10},
+  {k:"量",g:4,on:"リョウ",kun:"はかる",m:"quantity / measure",s:12},
+  {k:"輪",g:4,on:"リン",kun:"わ",m:"ring / wheel",s:15},
+  {k:"類",g:4,on:"ルイ",kun:"たぐい",m:"type / category",s:18},
+  {k:"令",g:4,on:"レイ",kun:"",m:"order / command",s:5},
+  {k:"冷",g:4,on:"レイ",kun:"つめたい",m:"cold",s:7},
+  {k:"例",g:4,on:"レイ",kun:"たとえる",m:"example",s:8},
+  {k:"連",g:4,on:"レン",kun:"つらねる",m:"connect / accompany",s:10},
+  {k:"老",g:4,on:"ロウ",kun:"おいる",m:"old age",s:6},
+  {k:"労",g:4,on:"ロウ",kun:"",m:"labour",s:7},
+  {k:"録",g:4,on:"ロク",kun:"",m:"record",s:16},
+];
+
 // ═══════════════════════════════════════════════════════
 // COMBINED DATASET & STATE
 // ═══════════════════════════════════════════════════════
-const ALL_KANJI = [...K1, ...K2, ...K3];
+const ALL_KANJI = [...K1, ...K2, ...K3, ...K4];
 
 let mode         = 'browse';
-let gradeFilter  = 'all';  // 'all' | 1 | 2 | 3
+let gradeFilter  = 'all';  // 'all' | 1 | 2 | 3 | 4
 let detailIdx    = null;
 let detailList   = null;
 let browseQuery  = '';
